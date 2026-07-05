@@ -1,0 +1,16 @@
+﻿@model PTAWP_Web.Models.Armada
+
+<h2>Hapus Armada</h2>
+
+<p>Yakin ingin menghapus data armada ini?</p>
+
+<table class="table table-bordered">
+    <tr><th>Nomor Polisi</th><td>@Model.NomorPolisi</td></tr>
+    <tr><th>Driver</th><td>@Model.NamaDriver</td></tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

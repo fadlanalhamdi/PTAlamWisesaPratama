@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Login Sistem";
+}
+
+<style>
+    /* Mengakali container bawaan agar card login bisa lebih besar dan lega */
+    .login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .login-card {
+        border: none;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        overflow: hidden; /* Agar sudut gambar/background ikut membulat */
+        background-color: #ffffff;
+    }
+
+    /* Panel Kiri dengan gambar truk dan overlay */
+    .login-branding {
+        background: linear-gradient(135deg, rgba(25, 135, 84, 0.85) 0%, rgba(32, 201, 151, 0.85) 100%), url('/images/gudang.jpg') center/cover no-repeat;
+        color: white;
+        padding: 4rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 100%;
+    }
+
+    /* Menyamakan gaya input dengan halaman Contact & CS */
+    .custom-input {
+        background-color: #ffffff;
+        border: 1px solid rgba(25, 135, 84, 0.15);
+        border-radius: 0.6rem;
+        padding: 0.9rem 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+        .custom-input:focus {
+            background-color: #ffffff;
+            border-color: #198754;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+        }
+
+    .badge-role {
+        background-color: rgba(25, 135, 84, 0.1);
+        color: #198754;
+        font-weight: 600;
+        border: 1px solid rgba(25, 135, 84, 0.2);
+    }
+</style>
+
+<div class="login-wrapper mt-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-xl-10 col-lg-12">
+                <div class="login-card row g-0">
+
+                    <div class="col-lg-5 d-none d-lg-block">
+                        <div class="login-branding">
+                            <h2 class="fw-bold mb-4">PT Alamwisesa Pratama</h2>
+                            <p class="lead mb-4" style="opacity: 0.95;">
+                                Portal Manajemen Logistik Terpadu.
+                            </p>
+                            <p class="small" style="opacity: 0.85; line-height: 1.8;">
+                                Sistem ini dilindungi dan dimonitor secara ketat. Pastikan Anda menjaga kerahasiaan data operasional dan informasi pelanggan perusahaan.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7 p-5" style="background: linear-gradient(135deg, #f0fdf4 0%, #e0fae9 100%);">
+                        <div class="px-md-4 py-md-3">
+                            <h3 class="fw-bold text-dark mb-1">Selamat Datang Kembali!</h3>
+                            <p class="text-muted mb-4 pb-2">Silakan masuk ke akun operasional Anda.</p>
+
+                            @if (ViewBag.ErrorMessage != null)
+                            {
+                                <div class="alert alert-danger alert-dismissible fade show text-small rounded-3" role="alert">
+                                    <i class="bi bi-exclamation-triangle-fill me-2"></i> @ViewBag.ErrorMessage
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                            }
+
+                            <form asp-controller="Account" asp-action="Login" method="post">
+                                <div class="mb-4">
+                                    <label for="username" class="form-label fw-semibold text-muted small">Username</label>
+                                    <input type="text" class="form-control custom-input" id="username" name="username" placeholder="Masukkan username Anda" required>
+                                </div>
+
+                                <div class="mb-4">
+                                    <label for="password" class="form-label fw-semibold text-muted small">Password</label>
+                                    <input type="password" class="form-control custom-input" id="password" name="password" placeholder="Masukkan password Anda" required>
+                                </div>
+
+                                <div class="d-grid mt-5">
+                                    <button type="submit" class="btn btn-success btn-lg py-3 fw-bold shadow-sm rounded-3">Masuk ke Sistem</button>
+                                </div>
+                            </form>
+
+                            <div class="mt-5 pt-4 border-top border-success border-opacity-25">
+                                <p class="text-muted small fw-semibold mb-3">Sistem Terintegrasi Khusus Untuk:</p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <span class="badge badge-role px-3 py-2 rounded-pill">Admin</span>
+                                    <span class="badge badge-role px-3 py-2 rounded-pill">Customer Service</span>
+                                    <span class="badge badge-role px-3 py-2 rounded-pill">Pimpinan</span>
+                                    <span class="badge badge-role px-3 py-2 rounded-pill">Driver</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

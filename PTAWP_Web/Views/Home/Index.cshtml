@@ -1,0 +1,203 @@
+﻿@{
+    ViewData["Title"] = "Company Profile";
+}
+
+<style>
+    /* 1. HERO SECTION */
+    .hero-section {
+        background: linear-gradient(135deg, rgba(25, 135, 84, 0.85) 0%, rgba(32, 201, 151, 0.85) 100%), url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+        padding: 120px 20px;
+        border-radius: 1.5rem;
+        box-shadow: 0 15px 35px rgba(25, 135, 84, 0.25);
+        color: white;
+    }
+
+    /* 2. SERVICES CARD */
+    .service-card {
+        border: 1px solid rgba(0,0,0,0.04);
+        border-radius: 1.25rem;
+        transition: all 0.4s ease;
+        background: #ffffff;
+        border-bottom: 4px solid transparent;
+    }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08) !important;
+            border-bottom: 4px solid #198754; /* Garis aksen hijau muncul saat di-hover */
+        }
+
+    .icon-wrapper {
+        width: 75px;
+        height: 75px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(32, 201, 151, 0.2) 100%);
+        color: #198754;
+        font-size: 2.2rem;
+        margin-bottom: 1.5rem;
+        transition: transform 0.3s ease;
+    }
+
+    .service-card:hover .icon-wrapper {
+        transform: scale(1.1);
+    }
+
+    /* 3. SECTION LABEL (Pill Badge) */
+    .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.4rem 1rem;
+        border-radius: 50rem;
+        background-color: rgba(25, 135, 84, 0.1);
+        color: #198754;
+        font-weight: 700;
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+
+    /* 4. TENTANG KAMI & VISI MISI SECTION (PREMIUM) */
+    .about-image-wrapper {
+        position: relative;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .vision-mission-box {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-left: 4px solid transparent;
+    }
+
+        .vision-mission-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08) !important;
+            border-left: 4px solid #198754;
+        }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(32, 201, 151, 0.2) 100%);
+        color: #198754;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+    }
+</style>
+
+<div class="container mt-4">
+    <div class="hero-section text-center position-relative overflow-hidden">
+        <h1 class="display-4 fw-bolder mb-3">Solusi Logistik Terpercaya</h1>
+        <p class="lead mb-4 fw-normal" style="opacity: 0.95;">PT Alamwisesa Pratama hadir untuk mengoptimalkan efisiensi dan transparansi pengiriman bisnis Anda secara real-time.</p>
+        <a asp-area="" asp-controller="Home" asp-action="Contact" class="btn btn-light btn-lg px-5 fw-bold text-success rounded-pill shadow-sm mt-2">Mulai Pengiriman</a>
+    </div>
+</div>
+
+<div class="container mt-5 pt-5">
+    <div class="row g-5 align-items-center">
+
+        <div class="col-lg-5 position-relative">
+            <div class="about-image-wrapper mb-4 mb-lg-0">
+                <img src="~/images/gudang.jpg"
+                     alt="Operasional Logistik"
+                     class="img-fluid rounded-4 shadow" style="object-fit: cover; height: 550px; width: 100%;">
+
+                <div class="position-absolute bottom-0 end-0 bg-white p-4 rounded-4 shadow-lg mb-4 me-4 d-none d-sm-block" style="max-width: 250px;">
+                    <div class="d-flex align-items-center gap-3">
+                        <h2 class="text-success fw-bolder mb-0 display-6">24/7</h2>
+                        <p class="text-muted fw-bold mb-0 small lh-sm">Monitoring &<br>Dukungan Penuh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7 ps-lg-5">
+            <div class="section-label mb-3">
+                TENTANG KAMI
+            </div>
+            <h2 class="fw-bold display-6 mb-4 text-dark">Menggerakkan Bisnis Anda Tanpa Batas</h2>
+            <p class="text-muted lh-lg mb-5" style="font-size: 1.05rem;">
+                <strong>PT Alamwisesa Pratama</strong> adalah perusahaan logistik profesional yang berdedikasi tinggi. Kami berkomitmen untuk memberikan transparansi, keamanan, dan efisiensi dalam setiap proses distribusi, memastikan setiap pengiriman tiba tepat waktu dengan kondisi terbaik.
+            </p>
+
+            <div class="d-flex flex-column gap-4">
+
+                <div class="vision-mission-box bg-white p-4 rounded-4 shadow-sm border border-light">
+                    <div class="d-flex gap-4 align-items-center">
+                        <div class="icon-circle flex-shrink-0">
+                            👁️
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-2">Visi Perusahaan</h5>
+                            <p class="text-muted mb-0 lh-base small">Menjadi penyedia layanan logistik terdepan, terpercaya, dan menjadi tulang punggung distribusi nasional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vision-mission-box bg-white p-4 rounded-4 shadow-sm border border-light">
+                    <div class="d-flex gap-4 align-items-center">
+                        <div class="icon-circle flex-shrink-0">
+                            🎯
+                        </div>
+                        <div>
+                            <h5 class="fw-bold text-dark mb-2">Misi Perusahaan</h5>
+                            <p class="text-muted mb-0 lh-base small">Memberikan pelayanan operasional tepat waktu, aman, terintegrasi teknologi, dan dapat dilacak secara real-time.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mt-5 pt-5 mb-5 text-center">
+    <div class="section-label mb-4">
+        LAYANAN UTAMA
+    </div>
+    <h2 class="fw-bold display-6 mb-5 text-dark">Apa Yang Kami Tawarkan?</h2>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-md-4">
+            <div class="card service-card shadow-sm h-100 p-4 p-xl-5">
+                <div class="card-body p-0">
+                    <div class="icon-wrapper">
+                        🚚
+                    </div>
+                    <h5 class="fw-bold mb-3 text-dark">Pengiriman Jalur Darat</h5>
+                    <p class="text-muted small lh-base mb-0">Distribusi barang skala kecil hingga besar menggunakan armada truk kami yang tangguh dan selalu terawat.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card shadow-sm h-100 p-4 p-xl-5">
+                <div class="card-body p-0">
+                    <div class="icon-wrapper">
+                        📍
+                    </div>
+                    <h5 class="fw-bold mb-3 text-dark">Tracking Real-Time</h5>
+                    <p class="text-muted small lh-base mb-0">Pantau posisi barang Anda kapan saja dan di mana saja dengan sistem monitoring GPS logistik kami yang presisi.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card service-card shadow-sm h-100 p-4 p-xl-5">
+                <div class="card-body p-0">
+                    <div class="icon-wrapper">
+                        📦
+                    </div>
+                    <h5 class="fw-bold mb-3 text-dark">Manajemen Pergudangan</h5>
+                    <p class="text-muted small lh-base mb-0">Penyimpanan barang yang tertata, diawasi penuh 24 jam, dan dikelola secara sistematis untuk keamanan aset Anda.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

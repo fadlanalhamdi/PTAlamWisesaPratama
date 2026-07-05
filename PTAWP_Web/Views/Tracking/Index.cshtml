@@ -1,0 +1,96 @@
+﻿@model IEnumerable<PTAWP_Web.Models.TrackingArmada>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Monitoring Armada";
+}
+
+<h2 class="page-title mb-4">Monitoring Armada</h2>
+
+<div class="glass-card p-4 mb-4">
+    <form asp-action="Create" method="post">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Armada</label>
+                <select name="ArmadaId" class="form-select" asp-items="ViewBag.ArmadaId"></select>
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Lokasi</label>
+                <input name="Lokasi" class="form-control" placeholder="Masukkan lokasi terbaru" />
+            </div>
+
+            <div class="col-md-4">
+                <label class="form-label">Status Pengiriman</label>
+                <select name="StatusPengiriman" class="form-select">
+                    <option>Dalam Perjalanan</option>
+                    <option>Bongkar Muat</option>
+                    <option>Selesai</option>
+                    <option>Tertunda</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn-primary">
+                    <i class="bi bi-geo-alt"></i> Update Tracking
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card p-3 mb-4">
+    <div id="map"></div>
+</div>
+
+<div class="glass-card table-card">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Armada</th>
+                <th>Lokasi</th>
+                <th>Status</th>
+                <th>Update</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>@item.Armada?.NomorPolisi</strong></td>
+                    <td>@item.Lokasi</td>
+                    <td>
+                        @if (item.StatusPengiriman == "Selesai")
+                        {
+                            <span class="badge bg-success">Selesai</span>
+                        }
+                        else if (item.StatusPengiriman == "Bongkar Muat")
+                        {
+                            <span class="badge bg-warning text-dark">Bongkar Muat</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-primary">@item.StatusPengiriman</span>
+                        }
+                    </td>
+                    <td>@item.WaktuUpdate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script>
+        var map = L.map('map').setView([0.5071, 101.4478], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: 'OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([0.5071, 101.4478]).addTo(map)
+            .bindPopup('Armada berada di Pekanbaru')
+            .openPopup();
+    </script>
+}

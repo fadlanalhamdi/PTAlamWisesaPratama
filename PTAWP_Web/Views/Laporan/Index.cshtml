@@ -1,0 +1,57 @@
+﻿@model IEnumerable<PTAWP_Web.Models.Pengiriman>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Laporan Pengiriman";
+}
+
+<h2 class="page-title mb-4">Laporan Pengiriman</h2>
+
+<div class="glass-card p-4 mb-4">
+    <form method="get">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label>Dari</label>
+                <input type="date" name="dari" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <label>Sampai</label>
+                <input type="date" name="sampai" class="form-control" />
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i> Filter
+                </button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div class="glass-card table-card">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Armada</th>
+                <th>Tujuan</th>
+                <th>Status</th>
+                <th>Tanggal</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td><strong>@item.Armada?.NomorPolisi</strong></td>
+                    <td>@item.Tujuan</td>
+                    <td>
+                        <span class="badge bg-success">@item.StatusPengiriman</span>
+                    </td>
+                    <td>@item.TanggalPengiriman</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

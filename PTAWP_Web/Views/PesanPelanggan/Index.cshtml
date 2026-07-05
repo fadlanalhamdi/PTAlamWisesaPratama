@@ -1,0 +1,44 @@
+﻿@model IEnumerable<PTAWP_Web.Models.PesanPelanggan>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Pesan Pelanggan";
+}
+
+<h2 class="page-title mb-4">Pesan Pelanggan</h2>
+
+<div class="row g-3">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6">
+            <div class="glass-card p-3 d-flex align-items-center gap-3">
+                <div class="rounded-circle bg-light d-flex align-items-center justify-content-center" style="width:64px;height:64px;">
+                    <i class="bi bi-person fs-2 text-primary"></i>
+                </div>
+
+                <div class="flex-grow-1">
+                    <h6 class="fw-bold mb-0">@item.Nama</h6>
+                    <small>@item.Email</small>
+                    <p class="mb-0 mt-1">@item.Pesan</p>
+                </div>
+
+                <div class="text-end">
+                    @if (item.Status == "Sudah Dibaca")
+                    {
+                        <span class="badge bg-primary">Read</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-warning text-dark">New</span>
+                    }
+
+                    <br />
+
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-gold mt-2">
+                        Detail
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

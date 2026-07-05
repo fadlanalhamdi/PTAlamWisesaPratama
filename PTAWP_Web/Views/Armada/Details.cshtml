@@ -1,0 +1,13 @@
+﻿@model PTAWP_Web.Models.Armada
+
+<h2>Detail Armada</h2>
+
+<table class="table table-bordered">
+    <tr><th>Nomor Polisi</th><td>@Model.NomorPolisi</td></tr>
+    <tr><th>Jenis Kendaraan</th><td>@Model.JenisKendaraan</td></tr>
+    <tr><th>Nama Driver</th><td>@Model.NamaDriver</td></tr>
+    <tr><th>Status</th><td>@Model.StatusArmada</td></tr>
+    <tr><th>Lokasi Terakhir</th><td>@Model.LokasiTerakhir</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Kembali</a>

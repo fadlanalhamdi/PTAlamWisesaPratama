@@ -1,0 +1,113 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Pengaturan";
+}
+
+<div class="glass-card p-4">
+
+    <h2 class="fw-bold mb-4">
+        Pengaturan Akun
+    </h2>
+
+    <form>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Nama Lengkap
+                </label>
+
+                <input class="form-control"
+                       value="Administrator" />
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Email
+                </label>
+
+                <input class="form-control"
+                       value="admin@alamwisesa.com" />
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Nomor Telepon
+                </label>
+
+                <input class="form-control"
+                       value="08123456789" />
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+                <label class="form-label">
+                    Username
+                </label>
+
+                <input class="form-control"
+                       value="admin" />
+
+            </div>
+
+        </div>
+
+        <hr />
+
+        <h5 class="fw-bold mb-3">
+            Ubah Password
+        </h5>
+
+        <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+                <label>Password Lama</label>
+
+                <input type="password"
+                       class="form-control" />
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label>Password Baru</label>
+
+                <input type="password"
+                       class="form-control" />
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+                <label>Konfirmasi Password</label>
+
+                <input type="password"
+                       class="form-control" />
+
+            </div>
+
+        </div>
+
+        <div class="mt-3">
+
+            <button type="submit"
+                    class="btn btn-gold">
+
+                <i class="bi bi-save"></i>
+                Simpan Perubahan
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>

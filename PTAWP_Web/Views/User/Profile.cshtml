@@ -1,0 +1,151 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Detail User";
+}
+
+<div class="row">
+
+    <div class="col-lg-4">
+
+        <div class="glass-card p-4 text-center">
+
+            <img src="https://ui-avatars.com/api/?name=Admin&background=0D2A52&color=fff&size=200"
+                 class="rounded-circle shadow mb-3"
+                 width="150" />
+
+            <h3 class="fw-bold">Administrator</h3>
+
+            <span class="badge bg-success">
+                Online
+            </span>
+
+            <hr />
+
+            <div class="text-start">
+
+                <p>
+                    <strong>Email :</strong><br />
+                    admin@alamwisesa.com
+                </p>
+
+                <p>
+                    <strong>Role :</strong><br />
+                    Super Admin
+                </p>
+
+                <p>
+                    <strong>Bergabung :</strong><br />
+                    22 Juni 2026
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-8">
+
+        <div class="glass-card p-4">
+
+            <h4 class="fw-bold mb-4">
+                Informasi Pengguna
+            </h4>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Nama Lengkap
+                    </label>
+
+                    <input class="form-control"
+                           value="Administrator"
+                           readonly />
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Username
+                    </label>
+
+                    <input class="form-control"
+                           value="admin"
+                           readonly />
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input class="form-control"
+                           value="admin@alamwisesa.com"
+                           readonly />
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Nomor Telepon
+                    </label>
+
+                    <input class="form-control"
+                           value="08123456789"
+                           readonly />
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="glass-card p-4 mt-4">
+
+            <h4 class="fw-bold mb-3">
+                Aktivitas Terakhir
+            </h4>
+
+            <table class="table">
+
+                <thead>
+
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Aktivitas</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>22/06/2026</td>
+                        <td>Menambahkan Data Armada</td>
+                    </tr>
+
+                    <tr>
+                        <td>22/06/2026</td>
+                        <td>Memperbarui Tracking</td>
+                    </tr>
+
+                    <tr>
+                        <td>21/06/2026</td>
+                        <td>Melihat Laporan Pengiriman</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>

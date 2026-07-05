@@ -1,0 +1,46 @@
+﻿@model PTAWP_Web.Models.Armada
+
+<h2>Tambah Armada</h2>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Nomor Polisi</label>
+        <input asp-for="NomorPolisi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label for="jenis_kendaraan" class="form-label fw-semibold">Jenis Kendaraan</label>
+        <select class="form-select" id="jenis_kendaraan" name="jenis_kendaraan" required>
+            <option value="" disabled selected>-- Pilih Jenis Kendaraan --</option>
+            <option value="Fortuner">Fortuner</option>
+            <option value="Alphard">Alphard</option>
+            <option value="Triton">Triton</option>
+            <option value="Hilux">Hilux</option>
+            <option value="Pajero">Pajero</option>
+            <option value="Minibus (Hiace)">Minibus (Hiace)</option>
+            <option value="Toyota Rush">Toyota Rush</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Nama Driver</label>
+        <input asp-for="NamaDriver" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status Armada</label>
+        <select asp-for="StatusArmada" class="form-control">
+            <option>Aktif</option>
+            <option>Tidak Aktif</option>
+            <option>Maintenance</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Lokasi Terakhir</label>
+        <input asp-for="LokasiTerakhir" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+</form>

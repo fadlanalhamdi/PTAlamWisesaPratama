@@ -1,0 +1,39 @@
+﻿@model PTAWP_Web.Models.Armada
+
+<h2>Edit Armada</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>Nomor Polisi</label>
+        <input asp-for="NomorPolisi" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Jenis Kendaraan</label>
+        <input asp-for="JenisKendaraan" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Nama Driver</label>
+        <input asp-for="NamaDriver" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Status Armada</label>
+        <select asp-for="StatusArmada" class="form-control">
+            <option>Aktif</option>
+            <option>Tidak Aktif</option>
+            <option>Maintenance</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Lokasi Terakhir</label>
+        <input asp-for="LokasiTerakhir" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-warning">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+</form>

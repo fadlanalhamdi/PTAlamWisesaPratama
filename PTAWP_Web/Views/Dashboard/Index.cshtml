@@ -1,0 +1,98 @@
+﻿@{
+	Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<h2 class="page-title">Dashboard Utama</h2>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-truck"></i></div>
+            <h6>Total Armada</h6>
+            <h2>@ViewBag.TotalArmada</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+            <h6>Armada Aktif</h6>
+            <h2>@ViewBag.ArmadaAktif</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+            <h6>Total Pengiriman</h6>
+            <h2>@ViewBag.TotalPengiriman</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-envelope"></i></div>
+            <h6>Pesan Masuk</h6>
+            <h2>@ViewBag.PesanMasuk</h2>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-8">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Grafik Pengiriman Bulanan</h5>
+            <canvas id="pengirimanChart" height="95"></canvas>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="glass-card p-4">
+            <h5 class="fw-bold mb-3">Status Armada</h5>
+            <canvas id="armadaChart" height="190"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    new Chart(document.getElementById('pengirimanChart'), {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun'],
+            datasets: [{
+                label: 'Jumlah Pengiriman',
+                data: [5, 8, 6, 10, 12, @ViewBag.TotalPengiriman],
+                borderColor: '#2f80c9',
+                backgroundColor: 'rgba(47,128,201,0.28)',
+                borderWidth: 3,
+                tension: 0.35,
+                fill: true,
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: true } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+    new Chart(document.getElementById('armadaChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Aktif', 'Tidak Aktif'],
+            datasets: [{
+                data: [@ViewBag.ArmadaAktif, @(ViewBag.TotalArmada - ViewBag.ArmadaAktif)],
+                backgroundColor: ['#123f73', '#8b1f2d'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            cutout: '60%',
+            responsive: true
+        }
+    });
+</script>
+}
