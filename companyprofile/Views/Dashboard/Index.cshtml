@@ -1,0 +1,179 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-title">
+    <h1>Dashboard</h1>
+    <p>Selamat datang kembali, Admin. Berikut ringkasan aktivitas armada hari ini.</p>
+</div>
+
+<div class="dashboard-top">
+    <div></div>
+    <div class="date-box">
+        <i class="bi bi-calendar3"></i>
+        <span>22 Juni 2026</span>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-truck"></i></div>
+        <div>
+            <p>Total Armada</p>
+            <h2>24</h2>
+            <small>+2 dari bulan lalu</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+        <div>
+            <p>Armada Aktif</p>
+            <h2>18</h2>
+            <small>75% dari total armada</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-box-seam"></i></div>
+        <div>
+            <p>Pengiriman Hari Ini</p>
+            <h2>32</h2>
+            <small>+12% dari kemarin</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon"><i class="bi bi-tools"></i></div>
+        <div>
+            <p>Maintenance</p>
+            <h2>3</h2>
+            <small>Perlu perhatian</small>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <div class="content-card">
+        <div class="card-head">
+            <h3>Grafik Pengiriman (6 Bulan Terakhir)</h3>
+            <select class="form-control small-select">
+                <option>6 Bulan Terakhir</option>
+            </select>
+        </div>
+
+        <div class="chart-area">
+            <svg viewBox="0 0 700 260" class="line-chart">
+                <line x1="40" y1="210" x2="660" y2="210" />
+                <line x1="40" y1="170" x2="660" y2="170" />
+                <line x1="40" y1="130" x2="660" y2="130" />
+                <line x1="40" y1="90" x2="660" y2="90" />
+                <line x1="40" y1="50" x2="660" y2="50" />
+
+                <polyline points="40,185 160,150 280,165 400,120 520,80 640,110"
+                          fill="none"
+                          stroke="#d49a15"
+                          stroke-width="4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round" />
+
+                <circle cx="40" cy="185" r="6" />
+                <circle cx="160" cy="150" r="6" />
+                <circle cx="280" cy="165" r="6" />
+                <circle cx="400" cy="120" r="6" />
+                <circle cx="520" cy="80" r="6" />
+                <circle cx="640" cy="110" r="6" />
+
+                <text x="35" y="235">Jan</text>
+                <text x="153" y="235">Feb</text>
+                <text x="273" y="235">Mar</text>
+                <text x="393" y="235">Apr</text>
+                <text x="515" y="235">Mei</text>
+                <text x="633" y="235">Jun</text>
+
+                <text x="35" y="175">20</text>
+                <text x="153" y="140">28</text>
+                <text x="273" y="155">24</text>
+                <text x="393" y="110">35</text>
+                <text x="515" y="70">45</text>
+                <text x="633" y="100">32</text>
+            </svg>
+        </div>
+    </div>
+
+    <div class="content-card">
+        <h3>Status Armada</h3>
+
+        <div class="donut-wrap">
+            <div class="donut-chart"></div>
+
+            <div class="status-list">
+                <div><span><b class="dot green"></b>Aktif</span><strong>18 (75%)</strong></div>
+                <div><span><b class="dot gold"></b>Dalam Perjalanan</span><strong>14 (18%)</strong></div>
+                <div><span><b class="dot red"></b>Maintenance</span><strong>3 (12%)</strong></div>
+                <div><span><b class="dot gray"></b>Tidak Aktif</span><strong>2 (8%)</strong></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="content-card">
+    <div class="card-head">
+        <h3>Pengiriman Terbaru</h3>
+        <a href="#" class="link-gold">Lihat Semua</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>No. Resi</th>
+                    <th>Armada</th>
+                    <th>Driver</th>
+                    <th>Tujuan</th>
+                    <th>Status</th>
+                    <th>Estimasi Tiba</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TRX-220626-001</td>
+                    <td>BM4321AD</td>
+                    <td>Jhon</td>
+                    <td>Bangkinang</td>
+                    <td><span class="badge-warning">Dalam Perjalanan</span></td>
+                    <td>22 Jun 2026 14:30</td>
+                    <td><button class="btn-action"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                    <td>TRX-220626-002</td>
+                    <td>BM2955ED</td>
+                    <td>Asep</td>
+                    <td>Dumai</td>
+                    <td><span class="badge-success">Tiba</span></td>
+                    <td>22 Jun 2026 13:10</td>
+                    <td><button class="btn-action"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                    <td>TRX-220626-003</td>
+                    <td>BM4421CD</td>
+                    <td>Mulyono</td>
+                    <td>Siak</td>
+                    <td><span class="badge-warning">Dalam Perjalanan</span></td>
+                    <td>22 Jun 2026 15:45</td>
+                    <td><button class="btn-action"><i class="bi bi-eye"></i></button></td>
+                </tr>
+                <tr>
+                    <td>TRX-220626-004</td>
+                    <td>BM1122XY</td>
+                    <td>Rudi</td>
+                    <td>Kampar</td>
+                    <td><span class="badge-muted">Menunggu</span></td>
+                    <td>22 Jun 2026 16:20</td>
+                    <td><button class="btn-action"><i class="bi bi-eye"></i></button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,198 @@
+﻿@model IEnumerable<companyprofile.Models.Pengiriman>
+
+@{
+    Layout = null;
+    int no = 1;
+}
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <title>Laporan Pengiriman</title>
+
+    <style>
+
+            body {
+                font-family: Arial;
+                margin: 40px;
+                color: #222;
+            }
+
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+                .header h2 {
+                    margin: 0;
+                }
+
+                .header p {
+                    margin: 4px;
+                }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+                table th {
+                    background: #f4f4f4;
+                }
+
+                table th,
+                table td {
+                    border: 1px solid #555;
+                    padding: 10px;
+                    font-size: 14px;
+                }
+
+            .footer {
+                margin-top: 60px;
+                width: 300px;
+                float: right;
+                text-align: center;
+            }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="header">
+
+        <h2>PT ALAMWISESA PRATAMA</h2>
+
+        <h3>LAPORAN PENGIRIMAN</h3>
+
+        <p>
+
+            Tanggal Cetak :
+            @ViewBag.TanggalCetak.ToString("dd MMMM yyyy HH:mm")
+
+        </p>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>No</th>
+
+                <th>Nomor Polisi</th>
+
+                <th>Driver</th>
+
+                <th>Tujuan</th>
+
+                <th>Status</th>
+
+                <th>Tanggal</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            @if (Model.Any())
+            {
+
+                foreach (var item in Model)
+                {
+
+                    <tr>
+
+                        <td>@no</td>
+
+                        <td>@item.Armada?.NomorPolisi</td>
+
+                        <td>@item.Armada?.NamaDriver</td>
+
+                        <td>@item.Tujuan</td>
+
+                        <td>@item.StatusPengiriman</td>
+
+                        <td>@item.TanggalPengiriman.ToString("dd/MM/yyyy HH:mm")</td>
+
+                    </tr>
+
+                    no++;
+
+                }
+
+            }
+            else
+            {
+
+                <tr>
+
+                    <td>1</td>
+
+                    <td>BM4321AD</td>
+
+                    <td>Jhon</td>
+
+                    <td>Bangkinang</td>
+
+                    <td>Selesai</td>
+
+                    <td>22/06/2026</td>
+
+                </tr>
+
+                <tr>
+
+                    <td>2</td>
+
+                    <td>BM2955ED</td>
+
+                    <td>Asep</td>
+
+                    <td>Dumai</td>
+
+                    <td>Dalam Perjalanan</td>
+
+                    <td>22/06/2026</td>
+
+                </tr>
+
+            }
+
+        </tbody>
+
+    </table>
+
+    <div class="footer">
+
+        <p>Pekanbaru, @DateTime.Now.ToString("dd MMMM yyyy")</p>
+
+        <br /><br /><br />
+
+        <b>Administrator</b>
+
+    </div>
+
+    <script>
+
+            window.onload=function(){
+
+            window.print();
+
+            }
+
+    </script>
+
+</body>
+
+</html>

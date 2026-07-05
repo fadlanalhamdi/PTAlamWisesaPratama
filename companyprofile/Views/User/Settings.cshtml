@@ -1,0 +1,111 @@
+﻿@{
+    ViewData["Title"] = "Pengaturan Akun";
+}
+
+<div class="page-title">
+    <h1>Pengaturan Akun</h1>
+    <p>Kelola informasi profil dan keamanan akun administrator.</p>
+</div>
+
+<div class="settings-grid">
+    <div class="settings-side-card">
+        <div class="settings-avatar">
+            AA
+        </div>
+
+        <h3>Administrator</h3>
+        <p>Super Admin</p>
+
+        <div class="settings-status">
+            <i class="bi bi-shield-check"></i>
+            Akun Terlindungi
+        </div>
+
+        <div class="settings-menu-list">
+            <div class="settings-menu active">
+                <i class="bi bi-person"></i>
+                Profil
+            </div>
+
+            <div class="settings-menu">
+                <i class="bi bi-lock"></i>
+                Keamanan
+            </div>
+        </div>
+    </div>
+
+    <div class="content-card settings-main-card">
+        <div class="settings-section-title">
+            <div class="setting-icon">
+                <i class="bi bi-person-gear"></i>
+            </div>
+
+            <div>
+                <h3>Informasi Profil</h3>
+                <p>Ubah informasi dasar akun admin.</p>
+            </div>
+        </div>
+
+        <form>
+            <div class="form-grid">
+                <div>
+                    <label>Nama Lengkap</label>
+                    <input class="form-control" value="Administrator" />
+                </div>
+
+                <div>
+                    <label>Username</label>
+                    <input class="form-control" value="admin" />
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input class="form-control" value="admin@alamwisesa.com" />
+                </div>
+
+                <div>
+                    <label>Nomor Telepon</label>
+                    <input class="form-control" value="0812-3456-7890" />
+                </div>
+            </div>
+
+            <div class="security-box">
+                <div>
+                    <h4>
+                        <i class="bi bi-shield-lock"></i>
+                        Keamanan Akun
+                    </h4>
+                    <p>Gunakan password yang kuat untuk menjaga keamanan sistem.</p>
+                </div>
+            </div>
+
+            <div class="form-grid security-grid">
+                <div>
+                    <label>Password Lama</label>
+                    <input type="password" class="form-control" placeholder="••••••••" />
+                </div>
+
+                <div>
+                    <label>Password Baru</label>
+                    <input type="password" class="form-control" placeholder="••••••••" />
+                </div>
+
+                <div>
+                    <label>Konfirmasi Password</label>
+                    <input type="password" class="form-control" placeholder="••••••••" />
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <a asp-controller="Dashboard" asp-action="Index" class="btn-outline-custom">
+                    Batal
+                </a>
+
+                <button type="button" class="btn-primary-custom">
+                    <i class="bi bi-save"></i>
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

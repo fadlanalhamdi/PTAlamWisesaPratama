@@ -1,0 +1,56 @@
+﻿@model companyprofile.Models.Armada
+
+@{
+    ViewData["Title"] = "Detail Armada";
+}
+
+<h2 class="page-title">Detail Armada</h2>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+        <table class="table table-borderless">
+            <tr>
+                <th width="220">Nomor Polisi</th>
+                <td>: @Model.NomorPolisi</td>
+            </tr>
+            <tr>
+                <th>Jenis Kendaraan</th>
+                <td>: @Model.JenisKendaraan</td>
+            </tr>
+            <tr>
+                <th>Nama Driver</th>
+                <td>: @Model.NamaDriver</td>
+            </tr>
+            <tr>
+                <th>Status Armada</th>
+                <td>
+                    :
+                    @if (Model.StatusArmada == "Aktif")
+                    {
+                        <span class="badge bg-success">Aktif</span>
+                    }
+                    else if (Model.StatusArmada == "Maintenance")
+                    {
+                        <span class="badge bg-warning text-dark">Maintenance</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Tidak Aktif</span>
+                    }
+                </td>
+            </tr>
+            <tr>
+                <th>Lokasi Terakhir</th>
+                <td>: @Model.LokasiTerakhir</td>
+            </tr>
+        </table>
+
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">
+            <i class="bi bi-pencil-square me-1"></i> Edit
+        </a>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Kembali
+        </a>
+    </div>
+</div>

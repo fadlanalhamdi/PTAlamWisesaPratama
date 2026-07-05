@@ -1,0 +1,43 @@
+﻿@model companyprofile.Models.Armada
+
+@{
+    ViewData["Title"] = "Hapus Armada";
+}
+
+<h2 class="page-title text-danger">Hapus Armada</h2>
+
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body">
+        <div class="alert alert-danger">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Apakah kamu yakin ingin menghapus data armada ini?
+        </div>
+
+        <table class="table table-borderless">
+            <tr>
+                <th width="220">Nomor Polisi</th>
+                <td>: @Model.NomorPolisi</td>
+            </tr>
+            <tr>
+                <th>Nama Driver</th>
+                <td>: @Model.NamaDriver</td>
+            </tr>
+            <tr>
+                <th>Status</th>
+                <td>: @Model.StatusArmada</td>
+            </tr>
+        </table>
+
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash me-1"></i> Hapus
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="bi bi-arrow-left me-1"></i> Batal
+            </a>
+        </form>
+    </div>
+</div>

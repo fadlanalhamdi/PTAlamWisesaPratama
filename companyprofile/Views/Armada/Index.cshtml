@@ -1,0 +1,190 @@
+﻿@model IEnumerable<companyprofile.Models.Armada>
+
+@{
+    ViewData["Title"] = "Data Armada";
+    int no = 1;
+}
+
+<div class="page-title">
+    <h1>Data Armada</h1>
+    <p>Kelola data kendaraan dan driver logistik perusahaan.</p>
+</div>
+
+<div class="page-toolbar">
+
+    <form asp-action="Index" method="get" class="search-group">
+
+        <input type="text"
+               name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control"
+               placeholder="Cari nomor polisi, driver, atau jenis kendaraan..." />
+
+        <select name="status" class="form-control">
+            <option value="">Semua Status</option>
+
+            @if (ViewBag.Status == "Aktif")
+            {
+                <option value="Aktif" selected>Aktif</option>
+            }
+            else
+            {
+                <option value="Aktif">Aktif</option>
+            }
+
+            @if (ViewBag.Status == "Tidak Aktif")
+            {
+                <option value="Tidak Aktif" selected>Tidak Aktif</option>
+            }
+            else
+            {
+                <option value="Tidak Aktif">Tidak Aktif</option>
+            }
+
+            @if (ViewBag.Status == "Maintenance")
+            {
+                <option value="Maintenance" selected>Maintenance</option>
+            }
+            else
+            {
+                <option value="Maintenance">Maintenance</option>
+            }
+        </select>
+
+        <button type="submit" class="btn-filter">
+            <i class="bi bi-funnel"></i>
+            Filter
+        </button>
+
+    </form>
+
+    <a asp-action="Create" class="btn-primary-custom">
+        <i class="bi bi-plus-lg"></i>
+        Tambah Armada
+    </a>
+
+</div>
+
+<div class="content-card">
+
+    <div class="table-responsive">
+
+        <table class="table custom-table">
+
+            <thead>
+
+                <tr>
+                    <th>No</th>
+                    <th>Nomor Polisi</th>
+                    <th>Jenis Kendaraan</th>
+                    <th>Driver</th>
+                    <th>Status</th>
+                    <th>Lokasi Terakhir</th>
+                    <th width="170">Aksi</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@no</td>
+
+                            <td>
+                                <strong>@item.NomorPolisi</strong>
+                            </td>
+
+                            <td>
+                                @item.JenisKendaraan
+                            </td>
+
+                            <td>
+                                @item.NamaDriver
+                            </td>
+
+                            <td>
+
+                                @if (item.StatusArmada == "Aktif")
+                                {
+                                    <span class="badge-success">
+                                        @item.StatusArmada
+                                    </span>
+                                }
+                                else if (item.StatusArmada == "Dalam Perjalanan")
+                                {
+                                    <span class="badge-warning">
+                                        @item.StatusArmada
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge-danger">
+                                        @item.StatusArmada
+                                    </span>
+                                }
+
+                            </td>
+
+                            <td>
+                                @item.LokasiTerakhir
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn-action"
+                                   title="Detail">
+
+                                    <i class="bi bi-eye"></i>
+
+                                </a>
+
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.Id"
+                                   class="btn-action"
+                                   title="Edit">
+
+                                    <i class="bi bi-pencil"></i>
+
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn-action danger"
+                                   title="Hapus">
+
+                                    <i class="bi bi-trash"></i>
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-truck fs-2"></i>
+                            <br />
+                            Belum ada data armada.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

@@ -1,0 +1,228 @@
+﻿@model IEnumerable<companyprofile.Models.TrackingArmada>
+
+@{
+    ViewData["Title"] = "Monitoring Armada";
+}
+
+<div class="page-title">
+    <h1>Monitoring Armada</h1>
+    <p>Pantau lokasi dan status armada secara real-time.</p>
+</div>
+
+<div class="monitoring-toolbar">
+    <div class="filter-group">
+        <label>Pilih Armada</label>
+        <select class="form-control">
+            <option>Semua Armada</option>
+            <option>BM4321AD - Triton - Jhon</option>
+            <option>BM2955ED - Truk - Asep</option>
+            <option>BM4421CD - Hino - Mulyono</option>
+        </select>
+    </div>
+
+    <div class="filter-group">
+        <label>Update Terakhir</label>
+        <div class="monitoring-date-box">
+            <i class="bi bi-calendar3"></i>
+            <span>22 Juni 2026</span>
+            <span>14:45 WIB</span>
+        </div>
+    </div>
+
+    <button class="btn-filter">
+        <i class="bi bi-arrow-clockwise"></i> Refresh Data
+    </button>
+</div>
+
+<div class="monitoring-grid">
+    <div class="monitoring-card">
+        <h3>Peta Monitoring Armada</h3>
+
+        <div id="trackingMap"></div>
+
+        <div class="map-legend">
+            <span><b class="dot green"></b> Aktif</span>
+            <span><b class="dot gold"></b> Dalam Perjalanan</span>
+            <span><b class="dot red"></b> Maintenance</span>
+            <span><b class="dot gray"></b> Tidak Aktif</span>
+        </div>
+    </div>
+
+    <div class="monitoring-card detail-card">
+        <div class="detail-top">
+            <h3>Detail Armada</h3>
+            <span class="status-badge trip">Dalam Perjalanan</span>
+        </div>
+
+        <div class="vehicle-header">
+            <div class="vehicle-icon">
+                <i class="bi bi-truck-front-fill"></i>
+            </div>
+
+            <div>
+                <h2>BM2955ED</h2>
+                <p>Truk Logistik</p>
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <span><i class="bi bi-person"></i> Driver</span>
+            <strong>Asep</strong>
+        </div>
+
+        <div class="detail-row">
+            <span><i class="bi bi-speedometer2"></i> Kecepatan</span>
+            <strong>28 km/jam</strong>
+        </div>
+
+        <div class="detail-row">
+            <span><i class="bi bi-geo-alt"></i> Lokasi</span>
+            <strong>Jl. Hangtuah, Pekanbaru</strong>
+        </div>
+
+        <div class="detail-row">
+            <span><i class="bi bi-flag"></i> Tujuan</span>
+            <strong>Dumai</strong>
+        </div>
+
+        <div class="detail-row">
+            <span><i class="bi bi-clock-history"></i> Update</span>
+            <strong>22 Juni 2026 14:44 WIB</strong>
+        </div>
+
+        <button class="btn-outline-gold w-100 mt-4">
+            <i class="bi bi-clock-history"></i>
+            Lihat Riwayat Armada
+        </button>
+    </div>
+</div>
+
+<div class="monitoring-card history-card">
+    <div class="table-header">
+        <h3>Riwayat Monitoring Armada</h3>
+        <button class="btn-outline-gold">
+            <i class="bi bi-clock-history"></i> Lihat Semua Riwayat
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nomor Polisi</th>
+                    <th>Driver</th>
+                    <th>Lokasi</th>
+                    <th>Status</th>
+                    <th>Kecepatan</th>
+                    <th>Waktu Update</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><strong>BM4321AD</strong></td>
+                    <td>Jhon</td>
+                    <td>Jl. Sudirman, Pekanbaru</td>
+                    <td><span class="status-dot green"></span> Dalam Perjalanan</td>
+                    <td>42 km/jam</td>
+                    <td>22 Juni 2026 14:45 WIB</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td><strong>BM2955ED</strong></td>
+                    <td>Asep</td>
+                    <td>Jl. Hangtuah, Pekanbaru</td>
+                    <td><span class="status-dot gold"></span> Dalam Perjalanan</td>
+                    <td>28 km/jam</td>
+                    <td>22 Juni 2026 14:44 WIB</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td><strong>BM4421CD</strong></td>
+                    <td>Mulyono</td>
+                    <td>Workshop Alamwisesa</td>
+                    <td><span class="status-dot red"></span> Maintenance</td>
+                    <td>0 km/jam</td>
+                    <td>22 Juni 2026 14:42 WIB</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td><strong>BM7788FG</strong></td>
+                    <td>Budi</td>
+                    <td>-</td>
+                    <td><span class="status-dot gray"></span> Tidak Aktif</td>
+                    <td>0 km/jam</td>
+                    <td>22 Juni 2026 10:12 WIB</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        var map = L.map('trackingMap').setView([0.5071, 101.4478], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        const armadas = [
+            {
+                plat: "BM4321AD",
+                driver: "Jhon",
+                status: "Aktif",
+                speed: "42 km/jam",
+                lat: 0.5071,
+                lng: 101.4478
+            },
+            {
+                plat: "BM2955ED",
+                driver: "Asep",
+                status: "Dalam Perjalanan",
+                speed: "28 km/jam",
+                lat: 0.5213,
+                lng: 101.4558
+            },
+            {
+                plat: "BM4421CD",
+                driver: "Mulyono",
+                status: "Maintenance",
+                speed: "0 km/jam",
+                lat: 0.4938,
+                lng: 101.4382
+            }
+        ];
+
+        function markerClass(status) {
+            if (status === "Aktif") return "active";
+            if (status === "Dalam Perjalanan") return "trip";
+            if (status === "Maintenance") return "maintenance";
+            return "inactive";
+        }
+
+        armadas.forEach(a => {
+            const icon = L.divIcon({
+                className: "",
+                html: `
+                    <div class="fleet-marker ${markerClass(a.status)}">
+                        <i class="bi bi-truck-front-fill"></i>
+                    </div>
+                `,
+                iconSize: [42, 42],
+                iconAnchor: [21, 21],
+                popupAnchor: [0, -20]
+            });
+
+            L.marker([a.lat, a.lng], { icon: icon })
+                .addTo(map)
+                .bindPopup(`
+                    <b>${a.plat}</b><br>
+                    Driver : ${a.driver}<br>
+                    Status : ${a.status}<br>
+                    Kecepatan : ${a.speed}
+                `);
+        });
+    </script>
+}

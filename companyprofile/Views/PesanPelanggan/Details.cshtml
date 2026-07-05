@@ -1,0 +1,13 @@
+﻿@model companyprofile.Models.PesanPelanggan
+
+<h2>Detail Pesan Pelanggan</h2>
+
+<table class="table table-bordered">
+    <tr><th>Nama</th><td>@Model.Nama</td></tr>
+    <tr><th>Email</th><td>@Model.Email</td></tr>
+    <tr><th>Tanggal Kirim</th><td>@Model.TanggalKirim</td></tr>
+    <tr><th>Status</th><td>@Model.Status</td></tr>
+    <tr><th>Pesan</th><td>@Model.Pesan</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Kembali</a>

@@ -1,0 +1,170 @@
+﻿@model IEnumerable<companyprofile.Models.Pengiriman>
+
+@{
+    ViewData["Title"] = "Laporan Pengiriman";
+    int no = 1;
+}
+
+<div class="page-title">
+    <h1>Laporan Pengiriman</h1>
+    <p>Lihat laporan pengiriman berdasarkan periode, armada, tujuan, dan status.</p>
+</div>
+
+<div class="content-card filter-card">
+    <form asp-action="Index" method="get" class="report-filter">
+        <div>
+            <label>Dari Tanggal</label>
+            <input type="date"
+                   name="dari"
+                   value="@ViewBag.Dari"
+                   class="form-control" />
+        </div>
+
+        <div>
+            <label>Sampai Tanggal</label>
+            <input type="date"
+                   name="sampai"
+                   value="@ViewBag.Sampai"
+                   class="form-control" />
+        </div>
+
+        <div>
+            <label>Status</label>
+            <select name="status" class="form-control">
+                <option value="">Semua Status</option>
+
+                @if (ViewBag.Status == "Selesai")
+                {
+                    <option value="Selesai" selected>Selesai</option>
+                }
+                else
+                {
+                    <option value="Selesai">Selesai</option>
+                }
+
+                @if (ViewBag.Status == "Dalam Perjalanan")
+                {
+                    <option value="Dalam Perjalanan" selected>Dalam Perjalanan</option>
+                }
+                else
+                {
+                    <option value="Dalam Perjalanan">Dalam Perjalanan</option>
+                }
+
+                @if (ViewBag.Status == "Dibatalkan")
+                {
+                    <option value="Dibatalkan" selected>Dibatalkan</option>
+                }
+                else
+                {
+                    <option value="Dibatalkan">Dibatalkan</option>
+                }
+            </select>
+        </div>
+
+        <div>
+            <label>Pencarian</label>
+            <input type="text"
+                   name="searchString"
+                   value="@ViewBag.SearchString"
+                   class="form-control"
+                   placeholder="Cari tujuan, armada, atau driver..." />
+        </div>
+
+        <button type="submit" class="btn-filter">
+            <i class="bi bi-funnel"></i> Filter
+        </button>
+
+        <a asp-action="Index" class="btn-outline-custom">
+            <i class="bi bi-arrow-clockwise"></i> Reset
+        </a>
+    </form>
+</div>
+
+<div class="content-card">
+    <div class="card-head">
+        <h3>Data Laporan Pengiriman</h3>
+        <a asp-action="Print"
+           asp-route-dari="@ViewBag.Dari"
+           asp-route-sampai="@ViewBag.Sampai"
+           class="btn-outline-custom"
+           target="_blank">
+
+            <i class="bi bi-printer"></i>
+            Cetak
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Tanggal</th>
+                    <th>Nomor Polisi</th>
+                    <th>Driver</th>
+                    <th>Tujuan</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@no</td>
+                            <td>@item.TanggalPengiriman.ToString("dd MMM yyyy HH:mm")</td>
+                            <td><strong>@item.Armada?.NomorPolisi</strong></td>
+                            <td>@item.Armada?.NamaDriver</td>
+                            <td>@item.Tujuan</td>
+                            <td>
+                                @if (item.StatusPengiriman == "Selesai")
+                                {
+                                    <span class="badge-success">@item.StatusPengiriman</span>
+                                }
+                                else if (item.StatusPengiriman == "Dalam Perjalanan")
+                                {
+                                    <span class="badge-warning">@item.StatusPengiriman</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-danger">@item.StatusPengiriman</span>
+                                }
+                            </td>
+                        </tr>
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td>1</td>
+                        <td>22 Juni 2026 14:30</td>
+                        <td><strong>BM4321AD</strong></td>
+                        <td>Jhon</td>
+                        <td>Bangkinang</td>
+                        <td><span class="badge-success">Selesai</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>22 Juni 2026 13:10</td>
+                        <td><strong>BM2955ED</strong></td>
+                        <td>Asep</td>
+                        <td>Dumai</td>
+                        <td><span class="badge-warning">Dalam Perjalanan</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>22 Juni 2026 11:20</td>
+                        <td><strong>BM4421CD</strong></td>
+                        <td>Mulyono</td>
+                        <td>Siak</td>
+                        <td><span class="badge-danger">Dibatalkan</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

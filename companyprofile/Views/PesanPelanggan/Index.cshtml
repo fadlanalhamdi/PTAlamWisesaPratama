@@ -1,0 +1,108 @@
+﻿@model IEnumerable<companyprofile.Models.PesanPelanggan>
+
+@{
+    ViewData["Title"] = "Pesan Pelanggan";
+    int no = 1;
+}
+
+<div class="page-title">
+    <h1>Pesan Pelanggan</h1>
+    <p>Kelola pesan dan keluhan dari pelanggan.</p>
+</div>
+
+<div class="content-card">
+    <div class="tabs-simple">
+        <a asp-action="Index"
+           class="@(string.IsNullOrEmpty(ViewBag.Status) ? "active" : "")">
+            Semua
+        </a>
+
+        <a asp-action="Index"
+           asp-route-status="Belum Dibaca"
+           class="@(ViewBag.Status == "Belum Dibaca" ? "active" : "")">
+            Belum Dibaca <span>@ViewBag.BelumDibaca</span>
+        </a>
+
+        <a asp-action="Index"
+           asp-route-status="Sudah Dibaca"
+           class="@(ViewBag.Status == "Sudah Dibaca" ? "active" : "")">
+            Sudah Dibaca
+        </a>
+    </div>
+
+    <form asp-action="Index" method="get" class="page-toolbar inside">
+        <input type="hidden" name="status" value="@ViewBag.Status" />
+
+        <input type="text"
+               name="searchString"
+               value="@ViewBag.SearchString"
+               class="form-control"
+               placeholder="Cari nama, email, atau isi pesan..." />
+
+        <button type="submit" class="btn-filter">
+            <i class="bi bi-funnel"></i> Filter
+        </button>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Pelanggan</th>
+                    <th>Email</th>
+                    <th>Pesan</th>
+                    <th>Status</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@no</td>
+                            <td><strong>@item.Nama</strong></td>
+                            <td>@item.Email</td>
+                            <td>
+                                @(item.Pesan.Length > 45 ? item.Pesan.Substring(0, 45) + "..." : item.Pesan)
+                            </td>
+                            <td>
+                                @if (item.Status == "Sudah Dibaca")
+                                {
+                                    <span class="badge-success">Sudah Dibaca</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-danger">Belum Dibaca</span>
+                                }
+                            </td>
+                            <td>@item.TanggalKirim.ToString("dd MMM yyyy HH:mm")</td>
+                            <td>
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn-action"
+                                   title="Detail Pesan">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+
+                        no++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            Tidak ada pesan pelanggan.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
